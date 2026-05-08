@@ -1,0 +1,48 @@
+{% extends "students/base.html" %}
+{% block title %}PeerConnecT - Campus network{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">University-only student network</p>
+        <h1>PeerConnecT</h1>
+        <p class="hero-text">A clean campus space where verified students discover classmates, chat with peers, and join focused study sessions together.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'signup' %}">Create account</a>
+            <a class="button secondary" href="{% url 'login' %}">I already joined</a>
+        </div>
+    </div>
+    <div class="hero-panel" aria-label="PeerConnecT preview">
+        <div class="mini-toolbar"><span></span><span></span><span></span></div>
+        <div class="network-card">
+            <div class="avatar-row">
+                <span>AR</span><span>MS</span><span>TN</span><span>+8</span>
+            </div>
+            <h2>Campus circle</h2>
+            <p>See students from your own college email domain.</p>
+        </div>
+        <div class="preview-grid">
+            <div><strong>Directory</strong><span>Find peers by major or skills.</span></div>
+            <div><strong>Chat</strong><span>Ask, share, connect.</span></div>
+            <div><strong>Study room</strong><span>Focus timer and goals.</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-band">
+    <article>
+        <span class="feature-icon">01</span>
+        <h2>College email signup</h2>
+        <p>Students join with official academic emails, and PeerConnecT groups them by campus domain.</p>
+    </article>
+    <article>
+        <span class="feature-icon">02</span>
+        <h2>Student profiles</h2>
+        <p>Names, programs, year, skills, and bios are presented in a LinkedIn-style campus directory.</p>
+    </article>
+    <article>
+        <span class="feature-icon">03</span>
+        <h2>Shared study flow</h2>
+        <p>Students post study goals, use a focus timer, and keep momentum with classmates.</p>
+    </article>
+</section>
+{% endblock %}

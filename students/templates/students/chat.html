@@ -1,0 +1,40 @@
+{% extends "students/base.html" %}
+{% block title %}Campus Chat{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ domain }}</p>
+        <h1>Campus chat</h1>
+        <p>A shared discussion space for students from your university domain.</p>
+    </div>
+</section>
+
+<section class="chat-layout">
+    <form class="composer" method="post">
+        {% csrf_token %}
+        {{ form.message }}
+        <button class="button primary" type="submit">Send</button>
+        {{ form.message.errors }}
+    </form>
+
+    <div class="message-list">
+        {% for chat_message in messages_list %}
+            <article class="message-card">
+                <div class="avatar small">{{ chat_message.author.profile.initials }}</div>
+                <div>
+                    <div class="message-meta">
+                        <strong>{{ chat_message.author.get_full_name|default:chat_message.author.email }}</strong>
+                        <span>{{ chat_message.created_at|timesince }} ago</span>
+                    </div>
+                    <p>{{ chat_message.message }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>No messages yet</h2>
+                <p>Start the first conversation for your campus.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

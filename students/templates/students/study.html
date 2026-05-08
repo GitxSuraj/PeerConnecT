@@ -1,0 +1,67 @@
+{% extends "students/base.html" %}
+{% block title %}Study Session{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ domain }}</p>
+        <h1>Study session</h1>
+        <p>Set a focus goal, run a timer, and study beside classmates from your university.</p>
+    </div>
+    <div class="stat-pill">
+        <strong>{{ active_students }}</strong>
+        <span>campus members</span>
+    </div>
+</section>
+
+<section class="study-layout">
+    <div class="focus-panel">
+        <div class="timer" data-minutes="25">
+            <span id="timer-display">25:00</span>
+            <div class="timer-actions">
+                <button class="icon-button" type="button" data-timer="start" title="Start focus timer">Start</button>
+                <button class="icon-button" type="button" data-timer="pause" title="Pause focus timer">Pause</button>
+                <button class="icon-button" type="button" data-timer="reset" title="Reset focus timer">Reset</button>
+            </div>
+        </div>
+        <div class="task-box">
+            <h2>Today's checklist</h2>
+            <form id="task-form">
+                <input id="task-input" type="text" placeholder="Add a study task">
+                <button class="button secondary" type="submit">Add</button>
+            </form>
+            <ul id="task-list"></ul>
+        </div>
+    </div>
+
+    <div class="study-feed">
+        <form class="form-card flat" method="post">
+            {% csrf_token %}
+            <h2>Share your focus</h2>
+            <label>Focus goal {{ form.focus_goal }} {{ form.focus_goal.errors }}</label>
+            <label>Note {{ form.note }} {{ form.note.errors }}</label>
+            <button class="button primary full" type="submit">Join study flow</button>
+        </form>
+
+        <div class="message-list study-posts">
+            {% for post in posts %}
+                <article class="message-card">
+                    <div class="avatar small">{{ post.author.profile.initials }}</div>
+                    <div>
+                        <div class="message-meta">
+                            <strong>{{ post.author.get_full_name|default:post.author.email }}</strong>
+                            <span>{{ post.created_at|timesince }} ago</span>
+                        </div>
+                        <h3>{{ post.focus_goal }}</h3>
+                        {% if post.note %}<p>{{ post.note }}</p>{% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h2>No study goals yet</h2>
+                    <p>Post your plan and make the room feel alive.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

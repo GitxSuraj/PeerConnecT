@@ -1,0 +1,61 @@
+{% extends "students/base.html" %}
+{% block title %}Hackathons{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ domain }}</p>
+        <h1>Hackathon board</h1>
+        <p>Post upcoming hackathons or find teammates from your university.</p>
+    </div>
+</section>
+
+<section class="split-layout">
+    <form class="form-card flat" method="post">
+        {% csrf_token %}
+        <h2>Post hackathon update</h2>
+        <label>Post type {{ form.post_type }} {{ form.post_type.errors }}</label>
+        <label>Title {{ form.title }} {{ form.title.errors }}</label>
+        <div class="form-grid two">
+            <label>Event date {{ form.event_date }} {{ form.event_date.errors }}</label>
+            <label>Team size {{ form.team_size }} {{ form.team_size.errors }}</label>
+        </div>
+        <label>Skills needed {{ form.skills_needed }} {{ form.skills_needed.errors }}</label>
+        <label>Link {{ form.link }} {{ form.link.errors }}</label>
+        <label>Description {{ form.description }} {{ form.description.errors }}</label>
+        <button class="button primary full" type="submit">Publish post</button>
+    </form>
+
+    <div class="feed-column">
+        <form class="filter-row" method="get">
+            <select name="type">
+                <option value="">All posts</option>
+                <option value="UPCOMING" {% if post_type == "UPCOMING" %}selected{% endif %}>Upcoming hackathons</option>
+                <option value="TEAM" {% if post_type == "TEAM" %}selected{% endif %}>Looking for team</option>
+            </select>
+            <button class="button secondary" type="submit">Filter</button>
+        </form>
+        {% for post in posts %}
+            <article class="content-card">
+                <div class="message-meta">
+                    <strong>{{ post.get_post_type_display }}</strong>
+                    <span>{{ post.created_at|timesince }} ago</span>
+                </div>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.description }}</p>
+                <div class="meta-row">
+                    {% if post.event_date %}<span>{{ post.event_date }}</span>{% endif %}
+                    {% if post.team_size %}<span>{{ post.team_size }} members</span>{% endif %}
+                    {% if post.skills_needed %}<span>{{ post.skills_needed }}</span>{% endif %}
+                </div>
+                {% if post.link %}<a class="text-link" href="{{ post.link }}" target="_blank" rel="noopener">Open hackathon link</a>{% endif %}
+                <p class="small-note">Posted by {{ post.author.get_full_name|default:post.author.email }}</p>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>No hackathon posts yet</h2>
+                <p>Share the first event or teammate request for your campus.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "students/base.html" %}
+{% block title %}Doubts{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ domain }}</p>
+        <h1>Doubt room</h1>
+        <p>Ask subject doubts and discuss answers with verified classmates.</p>
+    </div>
+</section>
+
+<section class="split-layout">
+    <form class="form-card flat" method="post">
+        {% csrf_token %}
+        <h2>Ask a doubt</h2>
+        <label>Subject {{ doubt_form.subject }} {{ doubt_form.subject.errors }}</label>
+        <label>Title {{ doubt_form.title }} {{ doubt_form.title.errors }}</label>
+        <label>Question {{ doubt_form.question }} {{ doubt_form.question.errors }}</label>
+        <button class="button primary full" type="submit">Post doubt</button>
+    </form>
+
+    <div class="feed-column">
+        <form class="filter-row" method="get">
+            <select name="subject">
+                <option value="">All subjects</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}" {% if selected_subject == subject.id|stringformat:"s" %}selected{% endif %}>{{ subject.name }}{% if subject.year %} - {{ subject.year }}{% endif %}</option>
+                {% endfor %}
+            </select>
+            <button class="button secondary" type="submit">Filter</button>
+        </form>
+
+        {% for thread in threads %}
+            <article class="content-card">
+                <div class="message-meta">
+                    <strong>{{ thread.subject|default:"General" }}</strong>
+                    <span>{{ thread.created_at|timesince }} ago</span>
+                </div>
+                <h2>{{ thread.title }}</h2>
+                <p>{{ thread.question }}</p>
+                <p class="small-note">Asked by {{ thread.author.get_full_name|default:thread.author.email }}</p>
+
+                <div class="reply-list">
+                    {% for reply in thread.replies.all %}
+                        <div class="reply-card">
+                            <strong>{{ reply.author.get_full_name|default:reply.author.email }}</strong>
+                            <p>{{ reply.answer }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <form class="reply-form" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="doubt_id" value="{{ thread.id }}">
+                    {{ reply_form.answer }}
+                    <button class="button secondary" type="submit">Reply</button>
+                </form>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>No doubts yet</h2>
+                <p>Ask the first question and make the page useful.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

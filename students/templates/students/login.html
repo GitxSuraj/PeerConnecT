@@ -1,0 +1,22 @@
+{% extends "students/base.html" %}
+{% block title %}Login to PeerConnecT{% endblock %}
+{% block content %}
+<section class="auth-shell compact">
+    <div class="auth-copy">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Open your campus network.</h1>
+        <p>Login with the same college email you used when joining PeerConnecT.</p>
+    </div>
+    <form class="form-card" method="post">
+        {% csrf_token %}
+        <h2>Login</h2>
+        {% if form.non_field_errors %}
+            <div class="form-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <label>College email {{ form.username }} {{ form.username.errors }}</label>
+        <label>Password {{ form.password }} {{ form.password.errors }}</label>
+        <button class="button primary full" type="submit">Login</button>
+        <p class="form-foot">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+    </form>
+</section>
+{% endblock %}

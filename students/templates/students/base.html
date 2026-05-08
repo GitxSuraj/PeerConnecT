@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PeerConnecT{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'students/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="PeerConnecT home">
+            <span class="brand-mark">P</span>
+            <span>PeerConnecT</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            {% if user.is_authenticated %}
+                <a href="{% url 'directory' %}">Directory</a>
+                <a href="{% url 'chat' %}">Chat</a>
+                <a href="{% url 'study' %}">Study</a>
+                <a href="{% url 'hackathons' %}">Hackathons</a>
+                <a href="{% url 'doubts' %}">Doubts</a>
+                <a href="{% url 'notes' %}">Notes</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'campus_admin' %}">Admin</a>
+                {% endif %}
+                <form action="{% url 'logout' %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <button class="link-button" type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a class="nav-cta" href="{% url 'signup' %}">Join</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="toast-wrap">
+            {% for message in messages %}
+                <div class="toast">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{% static 'students/app.js' %}"></script>
+</body>
+</html>

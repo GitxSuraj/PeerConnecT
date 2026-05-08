@@ -1,0 +1,59 @@
+{% extends "students/base.html" %}
+{% block title %}PeerConnecT Admin{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Staff tools</p>
+        <h1>Admin dashboard</h1>
+        <p>Manage subjects, review students by year, and jump into Django admin for full user control.</p>
+    </div>
+    <a class="button primary" href="/admin/">Open Django admin</a>
+</section>
+
+<section class="admin-stats">
+    <div class="stat-pill"><strong>{{ user_count }}</strong><span>users</span></div>
+    <div class="stat-pill"><strong>{{ note_count }}</strong><span>notes</span></div>
+    <div class="stat-pill"><strong>{{ hackathon_count }}</strong><span>hackathons</span></div>
+    <div class="stat-pill"><strong>{{ doubt_count }}</strong><span>doubts</span></div>
+</section>
+
+<section class="split-layout">
+    <div class="form-card flat">
+        <h2>Add subject</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Subject name {{ subject_form.name }} {{ subject_form.name.errors }}</label>
+            <label>Year {{ subject_form.year }} {{ subject_form.year.errors }}</label>
+            <button class="button primary full" type="submit">Add subject</button>
+        </form>
+        <div class="subject-list">
+            {% for subject in subjects %}
+                <span>{{ subject.name }}{% if subject.year %} - {{ subject.year }}{% endif %}</span>
+            {% empty %}
+                <p>No subjects added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="feed-column">
+        {% for label, members in year_groups %}
+            <article class="content-card">
+                <div class="message-meta">
+                    <strong>{{ label }}</strong>
+                    <span>{{ members.count }} students</span>
+                </div>
+                <div class="admin-user-list">
+                    {% for profile in members %}
+                        <div>
+                            <strong>{{ profile.user.get_full_name|default:profile.user.email }}</strong>
+                            <span>{{ profile.user.email }} - {{ profile.major|default:"No major" }}</span>
+                        </div>
+                    {% empty %}
+                        <p class="small-note">No students in this year.</p>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

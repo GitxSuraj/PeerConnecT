@@ -1,0 +1,33 @@
+{% extends "students/base.html" %}
+{% block title %}Join PeerConnecT{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-copy">
+        <p class="eyebrow">Start your campus profile</p>
+        <h1>Join classmates with your college email.</h1>
+        <p>Use an official academic address such as <strong>.edu</strong>, <strong>.edu.in</strong>, or <strong>.ac.in</strong>. Your directory and chat stay scoped to that email domain.</p>
+    </div>
+    <form class="form-card" method="post" novalidate>
+        {% csrf_token %}
+        <h2>Create account</h2>
+        {% if form.non_field_errors %}
+            <div class="form-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-grid two">
+            <label>First name {{ form.first_name }} {{ form.first_name.errors }}</label>
+            <label>Last name {{ form.last_name }} {{ form.last_name.errors }}</label>
+        </div>
+        <label>College email {{ form.email }} {{ form.email.errors }}</label>
+        <label>University {{ form.university }} {{ form.university.errors }}</label>
+        <div class="form-grid two">
+            <label>Major {{ form.major }} {{ form.major.errors }}</label>
+            <label>Year {{ form.year }} {{ form.year.errors }}</label>
+        </div>
+        <label>Skills {{ form.skills }} {{ form.skills.errors }}</label>
+        <label>Bio {{ form.bio }} {{ form.bio.errors }}</label>
+        <label>Password {{ form.password }} {{ form.password.errors }}</label>
+        <button class="button primary full" type="submit">Create PeerConnecT account</button>
+        <p class="form-foot">Already registered? <a href="{% url 'login' %}">Login</a></p>
+    </form>
+</section>
+{% endblock %}
